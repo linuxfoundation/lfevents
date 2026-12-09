@@ -253,6 +253,9 @@ class LFEvents {
 		$this->loader->add_filter( 'wp_resource_hints', $plugin_public, 'dns_prefetch_to_preconnect', 0, 2 );
 		$this->loader->add_action( 'send_headers', $plugin_public, 'add_header_cache', 15 );
 
+		// Disable the /random/ content redirect introduced in WP 7.2.
+		add_filter( 'wp_enable_random_content_redirect', '__return_false' );
+
 		$plugin_api = new LFEvents_API();
 		$this->loader->add_action( 'rest_api_init', $plugin_api, 'register_routes' );
 
